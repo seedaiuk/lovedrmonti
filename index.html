@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr King Health — Acupuncture, Massage & Herbal Remedies</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    /* Palette from the Dr King Health logo */
+    --brand: #3e7052;
+    --brand-dark: #224f33;
+    --brand-light: #477e60;
+    --accent: #5b9a7e;
+    --light-bg: #eef4f0;
+    --pool-light: #d4e6db;
+    --pool-deep: #bcd4c3;
+    --text: #1a1a1a;
+    --muted: #5a7a6a;
+    --radius: 12px;
+    --shadow: 0 8px 24px rgba(34,79,51,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.6;
+    background: var(--light-bg);
+  }
+
+  a { color: var(--brand); text-decoration: none; }
+  a:hover { color: var(--brand-dark); }
+
+  .skip { position: absolute; left: -9999px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(34,79,51,0.12);
+  }
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 4%; flex-wrap: wrap; gap: 12px;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-img {
+    width: 36px; height: 36px; border-radius: 8px; object-fit: cover;
+  }
+  .brand-text {
+    font-size: 1.45rem; font-weight: 800; color: var(--brand-dark);
+    letter-spacing: -0.5px;
+  }
+  .brand-text span { color: var(--brand); }
+  nav ul { display: flex; gap: 22px; list-style: none; }
+  nav a { font-weight: 600; font-size: 0.95rem; color: var(--text); padding: 6px 0; position: relative; }
+  nav a:hover { color: var(--brand); }
+  .cta {
+    background: var(--brand); color: #fff; padding: 10px 20px; border-radius: 30px;
+    font-weight: 700; font-size: 0.9rem;
+  }
+  .cta:hover { background: var(--brand-dark); }
+  .menu-btn { display: none; background: none; border: 1px solid var(--brand); color: var(--brand);
+    padding: 8px 14px; border-radius: 6px; font-weight: 700; cursor: pointer; }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; height: 78vh; min-height: 600px;
+    display: flex; align-items: center; justify-content: space-between;
+    overflow: hidden;
+    gap: 4%;
+  }
+
+  .hero-panel {
+    display: flex; align-items: center; justify-content: center;
+    width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 4%;
+    gap: 24px;
+  }
+
+  /* ---------- Booking Form Panel (Google Maps style) ---------- */
+  .hero-left {
+    width: 50%;
+    max-width: none;
+    padding: 24px 20px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(62,112,82,0.15);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    display: flex; flex-direction: column; gap: 14px;
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  .hero-copy {
+    width: 50%;
+    max-width: none;
+    padding: 32px 28px;
+    background: rgba(255,255,255,0.88);
+    backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(62,112,82,0.15);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+    display: flex; flex-direction: column; gap: 16px;
+    box-sizing: border-box;
+    max-height: 90vh;
+    overflow-y: visible;
+  }
+  .hero-left h3 {
+    font-size: 1.35rem; color: var(--brand-dark); margin: 0 0 10px 0; letter-spacing: -0.5px;
+  }
+  .booking-form { display: flex; flex-direction: column; gap: 14px; }
+  .booking-form label {
+    font-size: 0.8rem; font-weight: 700; color: var(--brand-dark);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px;
+    display: block;
+  }
+  .booking-form input, .booking-form select {
+    width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid rgba(62,112,82,0.2);
+    background: #fff; font-size: 0.9rem; color: var(--text); box-sizing: border-box;
+  }
+  .booking-form input:focus, .booking-form select:focus {
+    outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(62,112,82,0.12);
+  }
+  .signin {
+    width: 100%; padding: 11px; border-radius: 10px; border: none;
+    font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    margin-bottom: 2px;
+  }
+  .signin.google { background: #4285f4; color: #fff; }
+  .signin.google:hover { background: #357ae8; }
+  .signin.apple { background: #000000; color: #fff; }
+  .signin.apple:hover { background: #333333; }
+  .btn-submit {
+    width: 100%; padding: 12px; border-radius: 10px; border: none;
+    background: var(--brand); color: #fff; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+  }
+  .btn-submit:hover { background: var(--brand-dark); }
+  .booking-note {
+    font-size: 0.78rem; color: var(--muted); line-height: 1.5; margin-top: 4px;
+  }
+
+  .pool-water {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 30% 35%, rgba(255,255,255,0.4) 0%, transparent 42%),
+      radial-gradient(circle at 70% 60%, rgba(255,255,255,0.3) 0%, transparent 40%);
+    opacity: 0.9;
+  }
+
+  /* lotus decoration */
+  .lotus {
+    position: absolute; width: 90px; height: 90px;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 45% 45%, #d4e6db 0 14%, transparent 14% 100%),
+      radial-gradient(circle at 55% 55%, #d4e6db 0 14%, transparent 14% 100%),
+      radial-gradient(circle at 35% 55%, #d4e6db 0 14%, transparent 14% 100%),
+      radial-gradient(circle at 45% 65%, #d4e6db 0 14%, transparent 14% 100%),
+      radial-gradient(circle at 55% 65%, #d4e6db 0 14%, transparent 14% 100%);
+    filter: drop-shadow(0 2px 4px rgba(34,79,51,0.15));
+  }
+  .lotus.l1 { top: 22%; left: 10%; }
+  .lotus.l2 { bottom: 18%; right: 14%; width: 70px; height: 70px; }
+  .lotus.l3 { top: 55%; right: 10%; width: 60px; height: 60px; }
+
+  .stone {
+    position: absolute; border-radius: 50%;
+    background: #cfd8dc; box-shadow: inset -2px -2px 6px rgba(0,0,0,0.15);
+  }
+  .stone.s1 { width: 44px; height: 22px; bottom: 26%; left: 30%; opacity: 0.9; }
+  .stone.s2 { width: 30px; height: 16px; bottom: 40%; right: 34%; opacity: 0.85; }
+
+  /* ripple created on hover */
+  .ripple {
+    position: absolute; border-radius: 50%;
+    border: 2px solid rgba(62,112,82,0.55);
+    pointer-events: none; transform: translate(-50%, -50%);
+    opacity: 0; animation: rippleAnim 1.2s ease-out forwards;
+  }
+  @keyframes rippleAnim {
+    0% { width: 0; height: 0; opacity: 0.8; }
+    100% { width: 260px; height: 260px; opacity: 0; }
+  }
+
+  .pool-hint {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    background: rgba(255,255,255,0.85); color: var(--brand-dark);
+    padding: 8px 16px; border-radius: 20px; font-size: 0.85rem; font-weight: 700;
+    letter-spacing: 0.5px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .hero-copy {
+    position: relative; z-index: 10; text-align: right;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 800; color: var(--brand-dark);
+    margin-bottom: 14px; line-height: 1.1;
+  }
+  .hero p {
+    font-size: clamp(1rem, 2vw, 1.25rem); color: var(--text); margin-bottom: 24px;
+    opacity: 1; max-width: 620px; margin-left: auto; margin-right: 0;
+  }
+  .hero-actions { display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap; }
+
+  /* ---------- Booking Form Panel ---------- */
+  .hero-left {
+    position: relative; z-index: 10;
+    width: min(380px, 92vw);
+    padding: 40px 32px;
+    background: rgba(255,255,255,0.82);
+    backdrop-filter: blur(10px);
+    border-radius: var(--radius);
+    border: 1px solid rgba(62,112,82,0.18);
+    box-shadow: var(--shadow);
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .hero-left h3 {
+    font-size: 1.35rem; color: var(--brand-dark); margin: 0 0 6px 0; letter-spacing: -0.5px;
+  }
+  .hero-left .sub {
+    font-size: 0.88rem; color: var(--muted); margin: 0 0 14px 0; line-height: 1.5;
+  }
+  .booking-form { display: flex; flex-direction: column; gap: 12px; }
+  .booking-form label {
+    font-size: 0.82rem; font-weight: 700; color: var(--brand-dark);
+    text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 4px;
+    display: block;
+  }
+  .booking-form input, .booking-form select {
+    width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(62,112,82,0.25);
+    background: #fff; font-size: 0.9rem; color: var(--text); box-sizing: border-box;
+  }
+  .booking-form input:focus, .booking-form select:focus {
+    outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(62,112,82,0.12);
+  }
+  .booking-form .signin {
+    margin-top: 4px;
+    background: var(--brand-light); color: #fff; border: none; padding: 10px 14px;
+    border-radius: 8px; font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .booking-form .signin:hover { background: var(--brand-dark); }
+  .booking-form .btn-submit {
+    margin-top: 6px; background: var(--brand); color: #fff; border: none;
+    padding: 12px; border-radius: 8px; font-weight: 800; font-size: 0.95rem; cursor: pointer;
+  }
+  .booking-form .btn-submit:hover { background: var(--brand-dark); }
+  .booking-note {
+    font-size: 0.78rem; color: var(--muted); margin-top: 6px; line-height: 1.45;
+  }
+
+  .btn {
+    padding: 14px 26px; border-radius: 40px; font-weight: 700; font-size: 0.95rem;
+    cursor: pointer; border: none; transition: transform 0.15s, box-shadow 0.15s;
+  }
+  .btn-primary { background: var(--brand); color: #fff; box-shadow: 0 4px 14px rgba(62,112,82,0.35); }
+  .btn-primary:hover { background: var(--brand-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(62,112,82,0.45); }
+  .btn-outline { background: transparent; color: var(--brand); border: 2px solid var(--brand); }
+  .btn-outline:hover { background: var(--brand); color: #fff; transform: translateY(-2px); }
+
+  /* ---------- Sections ---------- */
+  .section { padding: 64px 4%; }
+  .section.bg-light { background: var(--light-bg); }
+  .section.bg-white { background: #fff; }
+  .container { max-width: 1080px; margin: 0 auto; }
+  .section-head { text-align: center; margin-bottom: 48px; }
+  .section-head .kicker {
+    display: inline-block; color: var(--brand-light); font-weight: 800; font-size: 0.9rem;
+    letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px;
+  }
+  .section-head h2 { font-size: 2.2rem; color: var(--brand-dark); margin-bottom: 12px; letter-spacing: -0.5px; }
+  .section-head p { color: var(--muted); font-size: 1.05rem; max-width: 640px; margin: 0 auto; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+  .about-text h3 { font-size: 1.6rem; color: var(--brand-dark); margin-bottom: 16px; }
+  .about-text p { color: var(--muted); margin-bottom: 14px; font-size: 1.02rem; }
+  .about-image {
+    height: 360px; border-radius: var(--radius);
+    background: linear-gradient(135deg, #c8e6c9 0%, #b9f6ca 55%, #c8e6c9 100%);
+    position: relative; overflow: hidden; box-shadow: var(--shadow);
+  }
+  .about-image::after {
+    content: "🌿"; position: absolute; inset: 0; display: grid; place-items: center;
+    font-size: 110px; opacity: 0.55;
+  }
+
+  /* ---------- Therapies ---------- */
+  .therapies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; }
+  .card {
+    background: #fff; border-radius: var(--radius); padding: 26px 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); border: 1px solid rgba(0,0,0,0.04);
+    transition: transform 0.2s, box-shadow 0.2s; display: flex; flex-direction: column;
+  }
+  .card:hover { transform: translateY(-5px); box-shadow: 0 12px 28px rgba(0,0,0,0.12); }
+  .card-icon {
+    width: 52px; height: 52px; border-radius: 14px; background: var(--light-bg);
+    display: grid; place-items: center; font-size: 26px; margin-bottom: 14px;
+    color: var(--brand);
+  }
+  .card h4 { font-size: 1.25rem; color: var(--brand-dark); margin-bottom: 10px; }
+  .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; flex: 1; }
+  .price {
+    display: block; margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(0,0,0,0.06);
+    font-size: 1.1rem; font-weight: 800; color: var(--brand);
+  }
+  .price .from { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+
+  /* ---------- Pricing ---------- */
+  .pricing-table { width: 100%; border-collapse: collapse; background: #fff;
+    border-radius: var(--radius); overflow: hidden; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+  .pricing-table th, .pricing-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid rgba(0,0,0,0.05); }
+  .pricing-table th { background: var(--brand); color: #fff; font-weight: 700; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.5px; }
+  .pricing-table tr:last-child td { border-bottom: none; }
+  .pricing-table tr:hover { background: rgba(62,112,82,0.03); }
+  .price-col { font-weight: 700; color: var(--brand-dark); white-space: nowrap; }
+
+  /* ---------- Opening Hours ---------- */
+  .hours-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .hour-card {
+    background: #fff; padding: 22px; border-radius: var(--radius);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.06); text-align: center;
+  }
+  .hour-card .day { font-weight: 800; color: var(--brand-dark); font-size: 1.1rem; margin-bottom: 6px; }
+  .hour-card .time { color: var(--muted); font-size: 1rem; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact-card {
+    background: #fff; padding: 26px; border-radius: var(--radius);
+    box-shadow: 0 4px 14px rgba(0,0,0,0.06);
+  }
+  .contact-card h4 { color: var(--brand-dark); margin-bottom: 14px; font-size: 1.2rem; }
+  .contact-card p, .contact-card a { color: var(--muted); margin-bottom: 8px; font-size: 0.98rem; }
+  .contact-card a { color: var(--brand); }
+  .contact-card .label { font-weight: 700; color: var(--text); }
+
+  .map-placeholder {
+    height: 420px; border-radius: var(--radius); background: linear-gradient(135deg, #c8e6c9 0%, #b9f6ca 100%);
+    display: grid; place-items: center; color: var(--muted); font-size: 1.1rem;
+    box-shadow: inset 0 0 20px rgba(0,0,0,0.06);
+  }
+
+  /* ---------- Footer ---------- */
+  footer { background: var(--brand-dark); color: rgba(255,255,255,0.85); padding: 56px 4% 32px; }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 32px; max-width: 1080px; margin: 0 auto 40px; }
+  .footer-brand {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
+  }
+  .footer-logo { width: 56px; height: 56px; border-radius: 8px; object-fit: cover; }
+  .footer-brand h3 { color: #fff; font-size: 1.3rem; margin: 0; }
+  .footer-brand h3 span { color: var(--brand-light); }
+  .ai { color: #b19cd9; font-weight: 800; }
+  .footer-brand p { font-size: 0.95rem; opacity: 0.85; line-height: 1.7; margin-top: 6px; }
+  .footer-col h5 { color: #fff; font-size: 0.95rem; margin-bottom: 16px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.5px; }
+  .footer-col ul { list-style: none; }
+  .footer-col li { margin-bottom: 10px; }
+  .footer-col a { color: rgba(255,255,255,0.75); font-size: 0.95rem; }
+  .footer-col a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.15); padding-top: 24px;
+    font-size: 0.85rem; opacity: 0.7; text-align: center; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 768px) {
+    nav { position: absolute; inset: 60px 4% auto 4%; background: #fff; border-radius: var(--radius);
+      box-shadow: var(--shadow); padding: 20px; display: none; border: 1px solid rgba(0,0,0,0.06); }
+    nav.open { display: block; }
+    nav ul { flex-direction: column; gap: 14px; }
+    .menu-btn { display: block; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .pool-panel { height: min(320px, 60vh); }
+  }
+</style>
+</head>
+<body>
+
+<a href="#contact" class="skip">Skip to contact</a>
+
+<header>
+  <div class="topbar">
+    <div class="brand">
+      <img src="media/logo.png" alt="Dr King Health logo" class="logo-img">
+      <div class="brand-text">Dr <span>King</span> <span class="ai">AI</span> Health</div>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">Menu</button>
+    <nav id="nav">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#therapies">Therapies</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#hours">Opening Hours</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="cta">Book Appointment</a>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div class="hero-panel">
+    <div class="hero-left">
+      <h3>Book Your Appointment</h3>
+      <form class="booking-form" onsubmit="event.preventDefault(); alert('Appointment request sent! We\'ll confirm shortly.');">
+        <label>Full Name</label>
+        <input type="text" placeholder="John Smith" required>
+        <label>Email</label>
+        <input type="email" placeholder="john@example.com" required>
+        <label>Phone</label>
+        <input type="tel" placeholder="07572 438582" required>
+        <label>Therapy</label>
+        <select required>
+          <option value="">Select a treatment</option>
+          <option value="acupuncture">Acupuncture</option>
+          <option value="chinese-herbal-therapy">Chinese Herbal Therapy</option>
+          <option value="cupping-therapy">Cupping Therapy</option>
+          <option value="moxibustion">Moxibustion</option>
+          <option value="pregnancy-massage">Pregnancy Massage</option>
+          <option value="medical-massage">Medical Massage (Acupressure)</option>
+          <option value="hypnotherapy">Hypnotherapy</option>
+          <option value="ear-candle-treatment">Ear Candle Treatment</option>
+          <option value="reflexology">Reflexology</option>
+        </select>
+        <button type="button" class="signin google">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.61H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55.99 10.21.99 12c0 1.79.44 3.45 1.19 4.86z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07h3.66c.87-2.68 3.3-4.69 6.16-4.69z"/></svg>
+          Sign in with Google
+        </button>
+        <button type="button" class="signin apple">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF"><path d="M19.5 10c0-2.5-2-3-3-3-1.5 0-3 .5-3 3 0 .5-.5 1-1 1s-1-.5-1-1c0-1 .5-2 1.5-2.5V5c0-.6-.4-1-1-1s-1 .4-1 1v1.5c0 1-.5 2-1.5 2.5-1 .5-1 1-1 1s1-.5 1-1c0-1.5-1.5-3-3-3-2.5 0-3 2-3 5 0 1 .5 2 1.5 2.5v4c0 1 .5 2 1.5 2.5.5.5 1 .5 1.5.5h12c.5 0 1 0 1.5-.5 1-.5 1.5-1.5 1.5-2.5v-4c0-1 .5-2 1.5-2.5 1-.5 1-1 1-1s-1 .5-1 1c0-2-.5-3-2-3"/></svg>
+          Sign in with Apple
+        </button>
+        <button type="submit" class="btn-submit">Request Appointment</button>
+      </form>
+    </div>
+    <div class="hero-copy">
+      <h1>Restore Your Health<br>with Traditional Chinese Medicine</h1>
+      <p>Dr King Health — acupuncture, Chinese herbal therapy, cupping, moxibustion and massage in Hackney, London.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="document.getElementById('therapies').scrollIntoView({behavior:'smooth'})">View Therapies</button>
+        <a href="#contact" class="btn btn-outline">Book an Appointment</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section bg-light">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">About Dr King Health</span>
+      <h2>Traditional Care for Modern Life</h2>
+      <p>At Dr King Health we blend ancient Chinese medicine with modern clinical practice to help you restore balance, relieve pain, and support your wellbeing — naturally.</p>
+    </div>
+    <div class="about-grid">
+      <div class="about-text">
+        <h3>Our Approach</h3>
+        <p>Each treatment is tailored to you. Drawing on the principles of Traditional Chinese Medicine — the flow of Qi, the balance of Yin and Yang — we design a personalised plan that evolves as your body responds and heals.</p>
+        <p>We specialise in acupuncture, Chinese herbal therapy, cupping, moxibustion, pregnancy and medical massage, hypnotherapy, ear candle treatment, and reflexology.</p>
+        <p>Our goal is to address the underlying cause, not just the symptoms, so you feel better for longer.</p>
+      </div>
+      <div class="about-image" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<section id="therapies" class="section bg-white">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Our Therapies</span>
+      <h2>Treatments Tailored to You</h2>
+      <p>A full range of Traditional Chinese Medicine therapies to restore your health and wellbeing.</p>
+    </div>
+    <div class="therapies-grid">
+      <article class="card">
+        <div class="card-icon">🌿</div>
+        <h4>Chinese Herbal Therapy</h4>
+        <p>Personalised herbal prescriptions blended from many herbs to restore the balance between Yin and Yang, tailored to your unique needs as your treatment progresses.</p>
+        <span class="price"><span class="from">From</span> £50 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🪡</div>
+        <h4>Acupuncture</h4>
+        <p>Fine needles stimulate specific acupoints to relieve pain and balance the flow of energy throughout the body, effective for chronic, acute and degenerative conditions.</p>
+        <span class="price"><span class="from">From</span> £60 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🥢</div>
+        <h4>Moxibustion</h4>
+        <p>Warming heat applied to acupoints using Moxa to enhance circulation and treat pain, digestive issues, and women's health concerns.</p>
+        <span class="price"><span class="from">From</span> £50 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🥛</div>
+        <h4>Cupping Therapy</h4>
+        <p>Negative pressure applied with cups to remove stagnation, promote the free flow of Qi and blood, and reduce swelling and pain.</p>
+        <span class="price"><span class="from">From</span> £45 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🤱</div>
+        <h4>Pregnancy Massage</h4>
+        <p>Gentle, supportive massage designed for pregnancy to ease discomfort and support wellbeing during this special time.</p>
+        <span class="price"><span class="from">From</span> £70 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">💆</div>
+        <h4>Medical Massage (Acupressure)</h4>
+        <p>Targeted acupressure massage to relieve muscle and joint pain, stiffness, and stress-related tension.</p>
+        <span class="price"><span class="from">From</span> £65 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🧘</div>
+        <h4>Hypnotherapy</h4>
+        <p>Guided hypnotherapy to support stress, depression, insomnia, and habit change in a calm, safe environment.</p>
+        <span class="price"><span class="from">From</span> £80 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🕯️</div>
+        <h4>Ear Candle Treatment</h4>
+        <p>A gentle, traditional ear candle treatment to support relaxation and ear wellness.</p>
+        <span class="price"><span class="from">From</span> £35 / session</span>
+      </article>
+      <article class="card">
+        <div class="card-icon">🦶</div>
+        <h4>Reflexology</h4>
+        <p>Pressure-point therapy on the feet to support whole-body balance, relaxation, and circulation.</p>
+        <span class="price"><span class="from">From</span> £55 / session</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="pricing" class="section bg-light">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Transparent Pricing</span>
+      <h2>Pricing &amp; Consultation</h2>
+      <p>Your first consultation is free. Treatment prices are per session and vary by therapy.</p>
+    </div>
+    <table class="pricing-table">
+      <thead>
+        <tr><th>Service</th><th>Price</th><th>Details</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Initial Consultation</td><td class="price-col">FREE</td><td>Book your free assessment to discuss your needs</td></tr>
+        <tr><td>Chinese Herbal Therapy</td><td class="price-col">From £50</td><td>Personalised herbal prescription per session</td></tr>
+        <tr><td>Acupuncture</td><td class="price-col">From £60</td><td>Fine-needle acupuncture per session</td></tr>
+        <tr><td>Moxibustion</td><td class="price-col">From £50</td><td>Warming Moxa therapy per session</td></tr>
+        <tr><td>Cupping Therapy</td><td class="price-col">From £45</td><td>Cupping per session</td></tr>
+        <tr><td>Pregnancy Massage</td><td class="price-col">From £70</td><td>Prenatal supportive massage per session</td></tr>
+        <tr><td>Medical Massage (Acupressure)</td><td class="price-col">From £65</td><td>Targeted acupressure massage per session</td></tr>
+        <tr><td>Hypnotherapy</td><td class="price-col">From £80</td><td>Hypnotherapy per session</td></tr>
+        <tr><td>Ear Candle Treatment</td><td class="price-col">From £35</td><td>Ear candle treatment per session</td></tr>
+        <tr><td>Reflexology</td><td class="price-col">From £55</td><td>Foot reflexology per session</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top: 20px; text-align: center; color: var(--muted); font-size: 0.9rem;">
+      Prices are indicative and confirmed at booking. Package discounts available for multiple sessions.
+    </p>
+  </div>
+</section>
+
+<section id="hours" class="section bg-white">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Opening Hours</span>
+      <h2>When We're Open</h2>
+      <p>Flexible hours across the week to fit around you.</p>
+    </div>
+    <div class="hours-grid">
+      <div class="hour-card"><div class="day">Monday – Thursday</div><div class="time">9:30 am – 6:30 pm</div></div>
+      <div class="hour-card"><div class="day">Friday – Sunday</div><div class="time">11:00 am – 5:00 pm</div></div>
+    </div>
+    <p style="margin-top: 24px; text-align: center; color: var(--muted);">
+      Appointments available by request outside standard hours. <a href="#contact">Contact us</a> to arrange.
+    </p>
+  </div>
+</section>
+
+<section id="contact" class="section bg-light">
+  <div class="container">
+    <div class="section-head">
+      <span class="kicker">Get in Touch</span>
+      <h2>Visit Dr King Health</h2>
+      <p>We're located in Hackney, London. Book your free consultation today.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h4>Dr King Health — Hackney Clinic</h4>
+        <p><span class="label">Address:</span> 419 Mare Street, Hackney, London, E8 1HY</p>
+        <p><span class="label">Phone:</span> 07572438582 / 020 8986 6223</p>
+        <p><span class="label">Email:</span> <a href="mailto:info@drkinghealth.co.uk">info@drkinghealth.co.uk</a></p>
+        <p><span class="label">Opening:</span> Mon–Thu 9:30am–6:30pm · Fri–Sun 11am–5pm</p>
+        <p style="margin-top:16px;"><strong>Free consultation available</strong> — call or email to book.</p>
+      </div>
+      <div class="map-placeholder" aria-label="Clinic location">
+        <iframe
+          width="100%"
+          height="100%"
+          style="border:0; border-radius: 16px;"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=419+Mare+Street,+Hackney,+London+E8+1HY&output=embed">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <img src="media/logo.png" alt="Dr King Health logo" class="footer-logo">
+      <h3>Dr <span>King</span> <span class="ai">AI</span> Health</h3>
+      <p>Traditional Chinese Medicine — acupuncture, Chinese herbal therapy, cupping, moxibustion and massage in Hackney, London.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Therapies</h5>
+      <ul>
+        <li><a href="#therapies">Acupuncture</a></li>
+        <li><a href="#therapies">Chinese Herbal Therapy</a></li>
+        <li><a href="#therapies">Cupping Therapy</a></li>
+        <li><a href="#therapies">Moxibustion</a></li>
+        <li><a href="#therapies">Pregnancy Massage</a></li>
+        <li><a href="#therapies">Medical Massage</a></li>
+        <li><a href="#therapies">Hypnotherapy</a></li>
+        <li><a href="#therapies">Ear Candle Treatment</a></li>
+        <li><a href="#therapies">Reflexology</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Practice</h5>
+      <ul>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#hours">Opening Hours</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#contact">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Contact</h5>
+      <ul>
+        <li>419 Mare Street, Hackney, London E8 1HY</li>
+        <li>07572438582 / 020 8986 6223</li>
+        <li><a href="mailto:info@drkinghealth.co.uk">info@drkinghealth.co.uk</a></li>
+        <li>Mon–Sun 10am–8pm</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    &copy; 2026 Dr King Health. Acupuncture, Massage &amp; Herbal Remedies. Rebranded from Herbal Zen content.
+  </div>
+</footer>
+
+<script>
+  // Mobile menu toggle
+  const btn = document.getElementById('menuBtn');
+  const nav = document.getElementById('nav');
+  btn.addEventListener('click', () => {
+    const open = nav.classList.toggle('open');
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? 'Close' : 'Menu';
+  });
+
+  // Ripple effect on the Chinese pool panel — hover creates ripples
+  const panel = document.querySelector('.pool-panel');
+  panel.addEventListener('mousemove', (e) => {
+    const rect = panel.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const ripple = document.createElement('div');
+    ripple.className = 'ripple';
+    ripple.style.left = x + 'px';
+    ripple.style.top = y + 'px';
+    panel.appendChild(ripple);
+    setTimeout(() => ripple.remove(), 1200);
+  });
+</script>
+
+</body>
+</html>
